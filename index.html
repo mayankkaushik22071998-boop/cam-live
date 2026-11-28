@@ -1,20 +1,74 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CAM Live — safe, consent-based live video conversations and creator profiles for adults.">
-  <title>CAM Live — Connect Live</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d1b">
+<title>CAM LIVE — Connect Globally</title>
+<style>
+:root{--bg:#090d1b;--panel:#121a2d;--panel2:#19243b;--text:#f5f7ff;--muted:#9aa8c4;--blue:#5b8cff;--cyan:#39d7d0;--line:#293650}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#182b50 0,transparent 35%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,70px)}
+.logo{font-size:23px;font-weight:850;letter-spacing:1px}.logo span{color:var(--cyan)}.status{color:#a9f4d0;font-size:13px}
+main{max-width:1120px;margin:auto;padding:54px 22px 70px}.hero{text-align:center;max-width:720px;margin:0 auto 38px}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:14px 0}.hero h1 em{font-style:normal;color:var(--cyan)}.hero p{color:var(--muted);font-size:17px}
+.layout{display:grid;grid-template-columns:1.25fr .75fr;gap:20px}.card{background:linear-gradient(145deg,var(--panel),#101729);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 55px #0003}
+.video{height:310px;border-radius:16px;background:linear-gradient(135deg,#1b2b49,#0b1222);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+video{width:100%;height:100%;object-fit:cover;display:none;transform:scaleX(-1)}.placeholder{text-align:center;color:var(--muted);padding:20px}.placeholder .cam{font-size:46px}.video-tag{position:absolute;bottom:12px;left:12px;background:#0009;padding:5px 10px;border-radius:20px;font-size:12px}
+h2{font-size:19px;margin:0 0 7px}.sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.btn{border:0;border-radius:12px;padding:12px 17px;font-weight:750;cursor:pointer;font-size:14px}.primary{background:linear-gradient(90deg,var(--blue),#7665ee);color:white}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.danger{background:#3b1e2a;color:#ffb8c5;border:1px solid #673044}.btn:disabled{opacity:.45;cursor:not-allowed}
+input{width:100%;background:#0b1222;border:1px solid var(--line);border-radius:11px;padding:13px;color:white;font-size:15px;outline:none}input:focus{border-color:var(--blue)}label{display:block;font-size:13px;color:#c5cee0;margin:15px 0 7px}
+.note{border:1px solid #345b58;background:#102825;color:#baf4e5;border-radius:13px;padding:13px;font-size:13px;margin-top:16px}
+.feature{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.feature:last-child{border:0}.ico{font-size:21px}.feature b{display:block;font-size:14px}.feature small{color:var(--muted)}
+#message{min-height:22px;color:var(--cyan);font-size:13px;margin-top:10px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px;border-top:1px solid var(--line)}
+@media(max-width:760px){main{padding-top:35px}.layout{grid-template-columns:1fr}.video{height:260px}.card{padding:17px}}
+</style>
 </head>
 <body>
-<header class="top"><a class="brand" href="#">CAM<span>Live</span></a><nav><a href="#how">How it works</a><a href="#safety">Safety</a><a href="#creators">Creators</a></nav><select id="language" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="ar">العربية</option></select></header>
+<header><div class="logo">CAM <span>LIVE</span></div><div class="status">● Private-room preview</div></header>
 <main>
-<section class="hero"><div class="pill">18+ · Consent first · Global community</div><h1>Real conversations.<br><span>Live connections.</span></h1><p>Meet people around the world through safe, respectful, consent-based live video conversations.</p><button id="join">Explore CAM Live</button><small>Demo preview only — live calling is not enabled yet.</small></section>
-<section id="how" class="section"><h2>How CAM Live works</h2><div class="cards"><article><b>01</b><h3>Create your profile</h3><p>Build a profile with accurate information and clear community expectations.</p></article><article><b>02</b><h3>Discover creators</h3><p>Explore adult creator profiles and choose who you would like to connect with.</p></article><article><b>03</b><h3>Connect respectfully</h3><p>Start conversations only when everyone agrees. Block and report tools are essential.</p></article></div></section>
-<section id="creators" class="section highlight"><h2>For independent creators</h2><p>CAM Live is planned to support adult creators with profile pages, clear rules, identity and age checks, and transparent payment terms after compliance and provider approval.</p><button class="secondary" id="creator">Creator registration — coming soon</button></section>
-<section id="safety" class="section"><h2>Safety comes first</h2><p>Adults only (18+). No coercion, impersonation, non-consensual content, exploitation, or illegal activity. Real age and identity verification, reporting, moderation, and legal review are required before launch.</p></section>
-<section class="section"><h2>Frequently asked questions</h2><details><summary>Is live video available now?</summary><p>No. This is an early website preview. Live video, accounts, creator onboarding, and payments are not connected yet.</p></details><details><summary>Can anyone join?</summary><p>The planned service is for verified adults aged 18 and over, subject to local laws and platform rules.</p></details></section>
-</main><footer>© <span id="year"></span> CAM Live · Built for respectful connections.</footer>
-<div id="notice" class="notice" role="status"></div><script src="app.js"></script>
-</body></html>
+<section class="hero"><div class="eyebrow">CONNECT WITH PEOPLE YOU KNOW</div><h1>Real connections.<br><em>Live from anywhere.</em></h1><p>Create a private room and invite people you trust. Your camera preview stays on this device until a real calling service is connected.</p></section>
+<div class="layout">
+<section class="card">
+<h2>Your camera preview</h2><p class="sub">Check your camera and microphone before joining a private room.</p>
+<div class="video"><video id="preview" autoplay muted playsinline></video><div class="placeholder" id="placeholder"><div class="cam">📷</div><b>Camera is off</b><br><small>Choose “Enable camera” to preview locally</small></div><div class="video-tag">You · Preview</div></div>
+<div class="actions"><button class="btn primary" id="enable">Enable camera</button><button class="btn secondary" id="stop" disabled>Turn camera off</button></div><div id="message" role="status"></div>
+<div class="note">🔒 Camera preview is local only. This starter page does not transmit video or connect you to strangers.</div>
+</section>
+<aside class="card">
+<h2>Private room</h2><p class="sub">Room invitations will be supported after the secure calling backend is connected.</p>
+<label for="room">Room code</label><input id="room" maxlength="32" placeholder="Enter an invite code" autocomplete="off">
+<div class="actions"><button class="btn primary" id="copy" style="width:100%">Copy room code</button></div>
+<div class="note">Do not share personal details publicly. Only join rooms with people you know and trust.</div>
+<h2 style="margin-top:25px">Safety first</h2>
+<div class="feature"><div class="ico">🛡️</div><div><b>Private invitations</b><small>Rooms should be shared only with intended guests.</small></div></div>
+<div class="feature"><div class="ico">🚫</div><div><b>Block & report</b><small>Planned for the connected calling service.</small></div></div>
+<div class="feature"><div class="ico">🎙️</div><div><b>Clear consent</b><small>Camera and microphone require your permission.</small></div></div>
+</aside>
+</div>
+</main>
+<footer>CAM LIVE · Early prototype · Secure calling backend not yet connected</footer>
+<script>
+const video=document.getElementById('preview'), placeholder=document.getElementById('placeholder');
+const enable=document.getElementById('enable'), stop=document.getElementById('stop'), message=document.getElementById('message');
+let stream=null;
+enable.addEventListener('click',async()=>{
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
+  video.srcObject=stream;video.style.display='block';placeholder.style.display='none';
+  enable.disabled=true;stop.disabled=false;message.textContent='Camera preview is active on this device.';
+ }catch(e){message.textContent=e.name==='NotAllowedError'?'Camera permission was denied. Check your browser permissions.':'Could not start camera. Use HTTPS or localhost and check your camera.';}
+});
+function stopCamera(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}video.srcObject=null;video.style.display='none';placeholder.style.display='block';enable.disabled=false;stop.disabled=true;message.textContent='Camera is off.';}
+stop.addEventListener('click',stopCamera);
+document.getElementById('copy').addEventListener('click',async()=>{
+ const code=document.getElementById('room').value.trim();
+ if(!code){message.textContent='Enter a room code first.';return;}
+ try{await navigator.clipboard.writeText(code);message.textContent='Room code copied.';}
+ catch(e){message.textContent='Copy is unavailable in this browser.';}
+});
+window.addEventListener('pagehide',stopCamera);
+</script>
+</body>
+</html>
